@@ -2,6 +2,8 @@
 
 ## Active
 
+- Classroom multiplayer preview (`/classroom`): a queen and ant players share a five-minute survival challenge, with the preview password protecting both the page and WebSocket. Rooms are temporary and in-memory.
+
 - Local onboarding prototype (`/onboarding`, Model Ant preview): fresh random Maze,
   randomly selected manual ant, trails emerging from zero, personal-delivery
   unlock, and continuous zoom-out to the same colony and route objective. No inference. Included with `/levels` in the isolated Model Ant preview.

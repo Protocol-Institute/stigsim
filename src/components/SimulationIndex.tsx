@@ -38,6 +38,7 @@ export default function SimulationIndex({ href }: { href: (pathname: string) => 
         <SimulationCard eyebrow="PR #34 · Model-directed navigation" title="Maze Memory Lab" description="Design instructions and environmental memory for Jev. Inspect its choices and improve tokens per maze solved." href={href("/maze-memory")} accent="#bddb91" />
         <SimulationCard eyebrow="Local · Paired benchmark" title="Food Delivery Lab" description="Find strong fixed ant settings on training mazes, validate on unseen seeds, then test a mid-run intervention." href={href("/delivery-lab")} accent="#86efac" />
         <SimulationCard eyebrow="Local · Model vs model" title="Model War" description="Two models command competing colonies, adapt during each game, and learn between games in a best-of-five series." href={href("/model-war")} accent="#f0abfc" />
+        <SimulationCard eyebrow="Multiplayer · Classroom" title="Colony Classroom" description="Work together as ants and a queen to keep your colony alive." href={href("/classroom")} accent="#e6b766" />
         <SimulationCard
           eyebrow="Local · Sandbox"
           title="Maze Simulator"

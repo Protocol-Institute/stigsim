@@ -443,3 +443,13 @@ optimal solver or a guarantee of success. Version-12 single-ant downloads label
 the solver and controller inputs, record zero model usage and AI cost, and keep
 per-step observations, actions and rule compliance. These changes are local;
 no push or preview deployment has been performed.
+
+## Classroom multiplayer preview
+
+The protected preview also serves `/classroom`: one player creates a temporary
+room as queen and shares its link with ant players. The classroom WebSocket uses
+the same preview password as the rest of the preview and only accepts requests
+from its configured origin. Ant players and queen must sign into the preview
+before joining. Rooms live in server memory and end when the queen disconnects or
+the preview restarts. The preview must run one server replica; the classroom
+is independent of the production Infinite world and database.
