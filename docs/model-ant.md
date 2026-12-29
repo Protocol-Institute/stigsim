@@ -460,3 +460,20 @@ The preview serves `/super-ant` without credentials. The static route build
 creates a separate game entry and assets under `dist/super-ant`. Keep the
 game independent of model services. The shared app, Classroom, Levels and
 model APIs retain preview authentication.
+
+### Super Ant usage
+
+The protected preview serves `/super-ant/dashboard` and its JSON data behind
+the existing shared password. The public game submits small anonymous events
+to `POST /super-ant/event`. A random in-memory ID identifies one loaded page
+for up to two idle hours. Reloads count again. No cookies or movement trails
+are needed. Active tabs send a heartbeat every 20 seconds during play.
+Scores and intervention counts come from completed rounds, including custom
+settings. These client reports are approximate, not verified leaderboard data.
+
+The preview uses one replica. It keeps hourly aggregates for up to 31 days,
+in memory unless a Railway volume is mounted. With a volume, the service
+saves only hourly totals to `super-ant-usage.json`. Export a CSV before
+redeploying if no volume is attached. The optional `SUPER_ANT_EARLY_REQUESTS`
+setting contains a count and UTC cutoff in milliseconds separated by a comma,
+for the historical HTTP request count displayed separately from play.

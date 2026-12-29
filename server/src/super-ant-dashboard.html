@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Super Ant · Usage</title>
+    <link rel="icon" href="data:," />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0b1511;
+        color: #f5f1df;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        max-width: 1120px;
+        margin: auto;
+        padding: 24px 28px 50px;
+      }
+      header,
+      .row,
+      nav,
+      .legend {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      header {
+        padding-bottom: 18px;
+        border-bottom: 1px solid #304036;
+      }
+      header a {
+        color: #ffd678;
+        text-decoration: none;
+      }
+      .brand,
+      h1,
+      h2 {
+        font:
+          600 26px Georgia,
+          serif;
+        letter-spacing: -0.04em;
+        margin: 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand svg {
+        width: 21px;
+        transform: rotate(26deg);
+      }
+      h1 {
+        font-size: 44px;
+      }
+      h2 {
+        font-size: 24px;
+      }
+      .title {
+        margin: 28px 0 20px;
+      }
+      small,
+      p,
+      footer {
+        color: #aebfb4;
+        margin: 0;
+        font-size: 13px;
+      }
+      .live {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #b5edae;
+      }
+      .live:before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #9cdc8b;
+        box-shadow: 0 0 0 4px #99db8e15;
+      }
+      nav {
+        background: #15221c;
+        border-radius: 10px;
+        padding: 4px;
+        gap: 2px;
+      }
+      button {
+        color: #c6d4c6;
+        font: 600 13px system-ui;
+        cursor: pointer;
+        border: none;
+        background: none;
+        padding: 8px 14px;
+        border-radius: 7px;
+      }
+      button[aria-pressed="true"] {
+        color: #17251b;
+        background: #ffda86;
+      }
+      section,
+      .metrics {
+        border: 1px solid #314439;
+        background: #13211b;
+        border-radius: 17px;
+        padding: 22px 24px;
+        margin-bottom: 16px;
+      }
+      .metrics,
+      .split {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .metrics > div {
+        padding-left: 24px;
+        border-left: 1px solid #314439;
+      }
+      .metrics > div:first-child {
+        border: none;
+        padding: 0;
+      }
+      .metrics span {
+        font-size: 14px;
+        color: #dce6d8;
+      }
+      .metrics strong {
+        font-size: 38px;
+        line-height: 1.35;
+        display: block;
+        letter-spacing: -0.04em;
+      }
+      .gold {
+        color: #ffda86;
+      }
+      .mint {
+        color: #93dfbd;
+      }
+      .split {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .legend {
+        justify-content: flex-start;
+        font-size: 13px;
+        gap: 16px;
+      }
+      .legend span:before {
+        content: "";
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 3px;
+        margin-right: 6px;
+        background: currentColor;
+      }
+      #chart {
+        display: block;
+        width: 100%;
+        height: 210px;
+        margin-top: 14px;
+      }
+      #detail {
+        min-height: 20px;
+        text-align: center;
+      }
+      .stat {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 0;
+        border-bottom: 1px solid #2c3b32;
+      }
+      .stat:last-child {
+        border: none;
+      }
+      meter {
+        width: 43%;
+        height: 14px;
+        accent-color: #97d4ad;
+      }
+      meter::-webkit-meter-bar {
+        background: #32463a;
+        border: none;
+      }
+      meter::-webkit-meter-optimum-value {
+        background: #97d4ad;
+      }
+      footer {
+        display: grid;
+        gap: 7px;
+        padding-top: 5px;
+      }
+      #warning {
+        color: #ffbe92;
+      }
+      @media (max-width: 730px) {
+        main {
+          padding: 18px 14px;
+        }
+        h1 {
+          font-size: 34px;
+        }
+        .metrics {
+          grid-template-columns: 1fr 1fr;
+          gap: 18px 8px;
+        }
+        .metrics > div {
+          padding: 0;
+          border: none;
+        }
+        .split {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        section,
+        .metrics {
+          padding: 18px;
+        }
+        .metrics strong {
+          font-size: 31px;
+        }
+        .title {
+          margin-top: 18px;
+        }
+        #chart {
+          height: 165px;
+        }
+        nav {
+          width: 100%;
+        }
+        button {
+          flex: 1;
+          padding: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="/super-ant"
+          ><svg viewBox="0 0 40 44" fill="currentColor">
+            <path
+              stroke="currentColor"
+              stroke-width="2.5"
+              fill="none"
+              d="M17 8 11 2M23 8 29 2M20 18 8 13 5 7M20 18 32 13 35 7M20 21 6 21 2 26M20 21 34 21 38 26M20 24 10 30 8 39M20 24 30 30 32 39"
+            />
+            <circle cx="20" cy="11" r="6" />
+            <circle cx="20" cy="21" r="5" />
+            <ellipse cx="20" cy="34" rx="7" ry="9" /></svg
+          >Super Ant</a
+        >
+        <div class="row">
+          <span class="live" id="live">Connecting…</span
+          ><small id="updated"></small
+          ><button id="export" disabled style="border: 1px solid #435e4e">
+            Export CSV ↓
+          </button>
+        </div>
+      </header>
+      <div class="row title">
+        <h1>Game activity</h1>
+        <nav aria-label="Time period">
+          <button aria-pressed="true" data-days="1">24 hours</button
+          ><button aria-pressed="false" data-days="7">7 days</button
+          ><button aria-pressed="false" data-days="30">30 days</button>
+        </nav>
+      </div>
+      <p role="status" id="warning"></p>
+      <div class="metrics">
+        <div>
+          <span>Game opens</span><strong id="opens" class="gold">—</strong
+          ><small>Includes reloads</small>
+        </div>
+        <div>
+          <span>Rounds started</span><strong id="starts" class="mint">—</strong
+          ><small id="players"></small>
+        </div>
+        <div>
+          <span>Rounds finished</span><strong id="finishes">—</strong
+          ><small id="completion"></small>
+        </div>
+        <div>
+          <span>Replay starts</span><strong id="replays">—</strong
+          ><small>Within the same page</small>
+        </div>
+      </div>
+      <section>
+        <div class="row">
+          <h2 id="timeline">Activity by hour</h2>
+          <div class="legend">
+            <span class="gold">Opens</span><span class="mint">Starts</span
+            ><span>Finishes</span>
+          </div>
+        </div>
+        <svg
+          id="chart"
+          role="img"
+          aria-label="Game opens, rounds started and rounds finished over time"
+        ></svg>
+        <p id="detail"></p>
+      </section>
+      <div class="split">
+        <section>
+          <h2>Colony performance</h2>
+          <p>Completed rounds compared with their matched baseline</p>
+          <div class="stat">
+            Average food delivered <b class="gold" id="food">—</b>
+          </div>
+          <div class="stat">Unattended average <b id="baseline">—</b></div>
+          <div class="stat">Average difference <b id="delta">—</b></div>
+          <div class="stat">Beat the baseline <b id="wins">—</b></div>
+        </section>
+        <section>
+          <h2>Player choices</h2>
+          <p>Completed rounds with at least one use</p>
+          <div id="actions"></div>
+        </section>
+      </div>
+      <footer>
+        <p id="history"></p>
+        <p id="since"></p>
+        <p>
+          Opens count game loads, not unique people. Live play counts tabs
+          active in the past 45 seconds. Finishes are grouped by start time.
+          Times are local. Updates every 15 seconds.
+        </p>
+      </footer>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const format = (n) => n.toLocaleString();
+      const percent = (n, d) => (d ? Math.round((100 * n) / d) + "%" : "—");
+      const date = (n) =>
+        new Date(n).toLocaleString(undefined, {
+          month: "short",
+          day: "numeric",
+          hour: "numeric",
+          minute: "2-digit",
+        });
+      let days = 1,
+        data;
+      function show() {
+        if (!data) return;
+        const unit = days === 1 ? 3600000 : 86400000;
+        const length = days === 1 ? 24 : days;
+        const endDate = new Date(data.time);
+        if (days === 1) endDate.setMinutes(0, 0, 0);
+        else endDate.setHours(0, 0, 0, 0);
+        const bins = Array.from({ length }, (_, i) => {
+          const d = new Date(endDate);
+          if (days === 1) d.setTime(+d + (i - length + 1) * unit);
+          else d.setDate(d.getDate() + i - length + 1);
+          return { time: +d, opens: 0, starts: 0, finishes: 0 };
+        });
+        const total = {
+          opens: 0,
+          starts: 0,
+          finishes: 0,
+          players: 0,
+          replays: 0,
+          food: 0,
+          baseline: 0,
+          wins: 0,
+          dug: 0,
+          built: 0,
+          red: 0,
+          blue: 0,
+        };
+        for (const [time, row] of Object.entries(data.hours)) {
+          const b = bins.findLast((b) => b.time <= Number(time));
+          if (!b) continue;
+          for (const k of Object.keys(total)) total[k] += row[k];
+          for (const k of ["opens", "starts", "finishes"]) b[k] += row[k];
+        }
+        const n = total.finishes;
+        $("live").textContent = format(data.live) + " playing now";
+        $("updated").textContent =
+          "Updated " + new Date(data.time).toLocaleTimeString();
+        for (const k of ["opens", "starts", "finishes", "replays"])
+          $(k).textContent = format(total[k]);
+        $("players").textContent =
+          format(total.players) +
+          (total.players === 1 ? " first start" : " first starts");
+        $("completion").textContent = total.starts
+          ? percent(n, total.starts) + " completion"
+          : "No starts yet";
+        for (const key of ["food", "baseline"])
+          $(key).textContent = n ? (total[key] / n).toFixed(1) : "—";
+        const delta = total.food - total.baseline;
+        $("delta").textContent = n
+          ? (delta > 0 ? "+" : "") + (delta / n).toFixed(1)
+          : "—";
+        $("wins").textContent = n
+          ? total.wins + " of " + n + " · " + percent(total.wins, n)
+          : "—";
+        $("actions").replaceChildren();
+        for (const [key, label] of Object.entries({
+          dug: "Dug a wall",
+          built: "Placed a wall",
+          red: "Forget",
+          blue: "Remember",
+        })) {
+          const div = document.createElement("div");
+          div.className = "stat";
+          const bar = document.createElement("meter");
+          bar.max = n || 1;
+          bar.value = total[key];
+          bar.setAttribute("aria-label", label);
+          const value = document.createElement("b");
+          value.textContent = n
+            ? total[key] + " · " + percent(total[key], n)
+            : "—";
+          div.append(label, bar, value);
+          $("actions").append(div);
+        }
+        $("since").textContent =
+          "Game tracking began " +
+          date(data.since) +
+          (data.saved
+            ? " · Hourly totals saved for 31 days."
+            : " · Counts may reset on restart.");
+        if (data.prior) {
+          const [count, until] = data.prior.split(",");
+          $("history").textContent =
+            "Before tracking · " +
+            count +
+            " page requests through " +
+            date(+until) +
+            ", including reloads, bots and tests. Earlier play counts are unknown.";
+        }
+        $("timeline").textContent =
+          days === 1 ? "Activity by hour" : "Activity by day";
+        const svg = $("chart"),
+          w = svg.clientWidth,
+          h = svg.clientHeight,
+          step = (w - 36) / length,
+          top = h - 31;
+        svg.replaceChildren();
+        function add(tag, attrs, text) {
+          const el = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            tag,
+          );
+          for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+          if (text !== undefined) el.textContent = text;
+          svg.append(el);
+          return el;
+        }
+        const peak = Math.max(1, ...bins.flatMap((b) => [b.opens, b.starts]));
+        const max = Math.ceil(peak / 4) * 4;
+        const font = { fill: "#abc3b4", "font-size": 11 };
+        for (let i = 0; i <= 4; i++) {
+          const y = top - (i * (top - 10)) / 4;
+          add("line", { x1: 32, x2: w, y1: y, y2: y, stroke: "#304239" });
+          add(
+            "text",
+            { ...font, x: 25, y: y + 4, "text-anchor": "end" },
+            (i * max) / 4,
+          );
+        }
+        const hint =
+          peak === 1 && !total.opens && !total.starts
+            ? "No activity recorded in this period."
+            : "Select a time to see counts.";
+        $("detail").textContent = hint;
+        bins.forEach((b, i) => {
+          const x = 32 + i * step;
+          ["opens", "starts", "finishes"].forEach((k, j) => {
+            const size = (b[k] / max) * (top - 10);
+            add("rect", {
+              x: x + step * (0.12 + j * 0.26),
+              width: step * 0.22,
+              y: top - size,
+              height: size,
+              rx: 1.5,
+              fill: ["#ffda86", "#93dfbd", "#f5f1df"][j],
+            });
+          });
+          const stamp = new Date(b.time);
+          if (i % Math.ceil(60 / step) === 0)
+            add(
+              "text",
+              { ...font, x: x + step / 2, y: h - 8, "text-anchor": "middle" },
+              days === 1
+                ? stamp.getHours() + "h"
+                : stamp.getMonth() + 1 + "/" + stamp.getDate(),
+            );
+          const info =
+            (days === 1 ? date(b.time) : stamp.toLocaleDateString()) +
+            " · " +
+            b.opens +
+            " opens · " +
+            b.starts +
+            " starts · " +
+            b.finishes +
+            " finishes";
+          const hit = add("rect", {
+            x,
+            y: 0,
+            width: step,
+            height: top + 3,
+            fill: "transparent",
+            tabindex: 0,
+            "aria-label": info,
+          });
+          hit.onfocus =
+            hit.onpointerenter =
+            hit.onclick =
+              () => {
+                $("detail").textContent = info;
+                hit.setAttribute("fill", "#ffffff0c");
+              };
+          hit.onblur = hit.onpointerleave = () => {
+            hit.setAttribute("fill", "transparent");
+          };
+        });
+      }
+      async function update() {
+        try {
+          const r = await fetch("/super-ant/dashboard/data", {
+            cache: "no-store",
+          });
+          if (!r.ok) throw Error();
+          data = await r.json();
+          show();
+          $("export").disabled = false;
+          $("warning").textContent = "";
+        } catch {
+          $("warning").textContent =
+            "Could not refresh. Retrying in 15 seconds.";
+          $("live").textContent = "Offline";
+        }
+      }
+      document.querySelectorAll("nav button").forEach(
+        (btn) =>
+          (btn.onclick = () => {
+            days = Number(btn.dataset.days);
+            document
+              .querySelectorAll("nav button")
+              .forEach((b) =>
+                b.setAttribute("aria-pressed", String(btn === b)),
+              );
+            show();
+          }),
+      );
+      $("export").onclick = () => {
+        const keys = [
+          "opens",
+          "players",
+          "starts",
+          "finishes",
+          "replays",
+          "food",
+          "baseline",
+          "wins",
+          "dug",
+          "built",
+          "red",
+          "blue",
+        ];
+        const rows = Object.entries(data.hours)
+          .sort(([a], [b]) => Number(a) - Number(b))
+          .map(([time, row]) =>
+            [new Date(+time).toISOString(), ...keys.map((k) => row[k])].join(
+              ",",
+            ),
+          );
+        const csv = [
+          "hour_utc,opens,first_starts,starts,finishes,replays,food_total,baseline_total,wins,rounds_dug,rounds_built,rounds_forget,rounds_remember",
+          ...rows,
+        ].join("\n");
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+        link.download =
+          "super-ant-usage-" +
+          new Date(data.time).toISOString().slice(0, 10) +
+          ".csv";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      };
+      window.addEventListener("resize", show);
+      update();
+      setInterval(update, 15000);
+    </script>
+  </body>
+</html>

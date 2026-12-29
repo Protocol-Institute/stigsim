@@ -19,7 +19,7 @@ export function previewAccess(password: string): RequestHandler {
   };
 }
 
-// Only the standalone game is public. Everything else passes through Basic auth.
+// Only the standalone game files are public here. Dashboard reads require Basic auth.
 export function previewPages(dist: string, password: string) {
   const router = express.Router({ caseSensitive: true });
   const game = join(dist, 'super-ant');

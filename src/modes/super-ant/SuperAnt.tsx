@@ -22,12 +22,19 @@ const keys = [
 const clock = (s: number) =>
   Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 type Screen = "ready" | "play" | "pause" | "guide" | "settings" | "end";
-export default function SuperAnt() {
+export default function SuperAnt({ usage }: { usage?: (game: Game, playing: boolean) => void }) {
   const view = useRef({ mode: "ready" as Screen, wide: false });
   const icon = useRef<HTMLCanvasElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [g, setGame] = useState(() => superAntMode.create(defaults));
   const [mode, setMode] = useState<Screen>("ready");
+  useEffect(() => {
+    if (!usage) return;
+    usage(g, mode === "play");
+    if (mode !== "play") return;
+    const heartbeat = window.setInterval(() => usage(g, true), 20000);
+    return () => window.clearInterval(heartbeat);
+  }, [g, mode, usage]);
   const [wide, setWide] = useState(false);
   const [notice, setNotice] = useState("");
   const [, render] = useState(0);

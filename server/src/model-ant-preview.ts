@@ -1,6 +1,7 @@
 import { mazeMemoryPreviewRouter } from "./maze-memory-preview";
 import { modelWarRouter } from './model-war';
 import { swarmAntRouter } from './swarm-ant';
+import { usageEvents, usageTracker } from './super-ant-usage';
 // Isolated preview: no production world or database.
 import express from 'express';
 import { createServer } from 'node:http';
@@ -13,7 +14,15 @@ if (!previewEnabled(process.env)) throw new Error('Preview requires MODEL_ANT_PR
 const app = express();
 app.get('/api/healthz', (_req,res) => res.json({ok:true}));
 const dist=fileURLToPath(new URL('../../dist',import.meta.url));
+const usage = usageTracker(process.env.RAILWAY_VOLUME_MOUNT_PATH);
+app.use(usageEvents(usage));
 app.use(previewPages(dist, process.env.MODEL_ANT_PREVIEW_PASSWORD!));
+app.get('/super-ant/dashboard', (_req,res) => {
+  res.set('Cache-Control','no-store').sendFile(fileURLToPath(new URL('./super-ant-dashboard.html', import.meta.url)));
+});
+app.get('/super-ant/dashboard/data', (_req,res) => {
+  res.set('Cache-Control','no-store').json({ ...usage.summary(), prior: process.env.SUPER_ANT_EARLY_REQUESTS });
+});
 app.use('/api/maze-memory',mazeMemoryPreviewRouter());
 app.use('/api/model-war',express.json({limit:'64kb'}),modelWarRouter());
 app.use(express.json({limit:'16kb'}));
