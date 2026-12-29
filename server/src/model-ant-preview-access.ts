@@ -1,5 +1,6 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
-import type { RequestHandler } from 'express';
+import { join } from 'node:path';
+import express, { type RequestHandler } from 'express';
 export function previewEnabled(env: NodeJS.ProcessEnv): boolean {
   return env.MODEL_ANT_PREVIEW_ENABLED === 'true' && (env.MODEL_ANT_PREVIEW_PASSWORD?.length ?? 0) >= 16;
 }
@@ -16,4 +17,18 @@ export function previewAccess(password: string): RequestHandler {
     res.set('Cache-Control', 'no-store');
     res.status(401).send('This preview requires the shared access password.');
   };
+}
+
+// Only the standalone game is public. Everything else passes through Basic auth.
+export function previewPages(dist: string, password: string) {
+  const router = express.Router({ caseSensitive: true });
+  const game = join(dist, 'super-ant');
+  router.get(['/super-ant', '/super-ant/index.html'], (_req, res) => {
+    res.sendFile(join(game, 'index.html'));
+  });
+  router.use('/super-ant/assets', express.static(join(game, 'assets'), {
+    index: false, redirect: false, fallthrough: false,
+  }));
+  router.use(previewAccess(password));
+  return router;
 }

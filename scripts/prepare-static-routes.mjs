@@ -1,10 +1,12 @@
 import { copyFile, mkdir, readFile } from "node:fs/promises";
+import { build } from "vite";
+import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
 
 const outputDir = resolve("dist");
 const entryPage = resolve(outputDir, "index.html");
 const fallbackPage = resolve(outputDir, "404.html");
-const staticRoutes = ["super-ant", "levels", "onboarding", "strategy-lab", "maze-memory", "delivery-lab", "model-war", "highway-lab", "swarm-ant", "model-ant", "maze", "war", "multiplayer", "infinite"];
+const staticRoutes = ["levels", "onboarding", "strategy-lab", "maze-memory", "delivery-lab", "model-war", "highway-lab", "swarm-ant", "model-ant", "maze", "war", "multiplayer", "infinite"];
 
 const entryHtml = await readFile(entryPage, "utf8");
 
@@ -32,3 +34,13 @@ for (const route of staticRoutes) {
 
   console.log(`[static-route] /${route}/ -> ${routePage}`);
 }
+
+// Keep the public game independent of the protected preview shell and assets.
+await build({
+  configFile: false,
+  root: resolve("src/modes/super-ant"),
+  publicDir: false,
+  base: (process.env.BASE_PATH ?? "/").replace(/\/?$/, "/") + "super-ant/",
+  plugins: [react()],
+  build: { outDir: resolve(outputDir, "super-ant"), emptyOutDir: true },
+});

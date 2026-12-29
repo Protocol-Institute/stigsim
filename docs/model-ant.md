@@ -453,3 +453,10 @@ from its configured origin. Ant players and queen must sign into the preview
 before joining. Rooms live in server memory and end when the queen disconnects or
 the preview restarts. The preview must run one server replica; the classroom
 is independent of the production Infinite world and database.
+
+## Public Super Ant
+
+The preview serves `/super-ant` without credentials. The static route build
+creates a separate game entry and assets under `dist/super-ant`. Keep the
+game independent of model services. The shared app, Classroom, Levels and
+model APIs retain preview authentication.
