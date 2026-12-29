@@ -1,0 +1,332 @@
+.sa {
+  position: fixed;
+  inset: 0;
+  background: #101911;
+  color: #f8f1d9;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+  isolation: isolate;
+  font-variant-numeric: tabular-nums;
+}
+.sa * {
+  box-sizing: border-box;
+}
+.sa canvas,
+.sa .veil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sa header,
+.sa footer,
+.sa nav,
+.sa strong,
+.sa .metrics {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sa header {
+  position: absolute;
+  inset: 0 0 auto;
+  justify-content: space-between;
+  padding: 16px 3vw 42px;
+  background: linear-gradient(#09120ef5, transparent);
+}
+.sa strong,
+.sa h2 {
+  font:
+    700 32px Georgia,
+    serif;
+  letter-spacing: -1.4px;
+  margin: 5px 0 12px;
+}
+.sa strong {
+  margin: 0;
+  color: #ffdc83;
+}
+.sa strong svg {
+  transform: rotate(30deg);
+}
+.sa .metrics,
+.sa footer,
+.sa .context,
+.sa aside,
+.sa article,
+.sa .welcome {
+  border: 1px solid #e4dfab38;
+  background: #101c16eb;
+  box-shadow: 0 10px 38px #0005;
+  border-radius: 18px;
+}
+.sa .metrics,
+.sa footer,
+.sa .context,
+.sa aside {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.sa .metrics {
+  gap: 0;
+  padding: 9px 0;
+  top: 14px;
+}
+.sa .metrics > div {
+  padding: 0 22px;
+  min-width: 120px;
+}
+.sa .metrics > div + div {
+  border-left: 1px solid #ffffff29;
+}
+.sa small {
+  display: block;
+  font: 700 10px/1.5 system-ui;
+  text-transform: uppercase;
+  color: #bac9ac;
+  letter-spacing: 1.6px;
+}
+.sa .metrics b {
+  font-size: 21px;
+  text-transform: capitalize;
+  line-height: 1.2;
+}
+.sa em {
+  font: 12px system-ui;
+  color: #bdceab;
+}
+.sa .gold,
+.sa .food {
+  color: #ffce58;
+}
+.sa .blue {
+  color: #79d8ff;
+}
+.sa .red {
+  color: #ff8979;
+}
+.sa .wall {
+  color: #bcdf83;
+}
+.sa button,
+.sa input,
+.sa kbd {
+  font: 600 13px system-ui;
+  color: inherit;
+  background: #ffffff0f;
+  border: 1px solid #f2edc532;
+  border-radius: 11px;
+  padding: 10px 15px;
+}
+.sa button {
+  cursor: pointer;
+}
+.sa button:hover {
+  background: #485338;
+}
+.sa .primary {
+  background: #ffcf60;
+  color: #282013;
+  border-color: #ffe7a2;
+}
+.sa .primary:hover {
+  background: #ffe092;
+}
+.sa kbd {
+  display: inline-block;
+  font-size: 11px;
+  border-radius: 5px;
+  padding: 2px 6px;
+  color: #fff4cd;
+}
+.sa footer {
+  bottom: 15px;
+  gap: 24px;
+  padding: 13px 20px;
+  font-size: 13px;
+  color: #d6dfca;
+}
+.sa .context,
+.sa aside {
+  bottom: 78px;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 6px 14px;
+}
+.sa aside {
+  bottom: auto;
+  top: 94px;
+}
+.sa .welcome {
+  position: absolute;
+  left: 4vw;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 290px;
+  padding: 24px;
+  background: linear-gradient(140deg, #253826f7, #111c16f5);
+}
+.sa p {
+  color: #d2ddca;
+  margin: 10px 0 20px;
+}
+.sa .veil {
+  display: grid;
+  place-items: center;
+  background: #080f0a99;
+  backdrop-filter: blur(5px);
+}
+.sa article {
+  width: min(510px, 95vw);
+  padding: 28px;
+  max-height: 94vh;
+  overflow: auto;
+  background: #17251cf7;
+}
+.sa article svg {
+  margin: 18px 0 0;
+  background: linear-gradient(transparent, #ffffff09);
+  border-bottom: 1px solid #ffffff2b;
+}
+.sa .end {
+  background: #050b0640;
+  backdrop-filter: none;
+  justify-items: end;
+  padding-right: 3vw;
+}
+.sa .fields {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.sa label {
+  font-size: 12px;
+  color: #d6dec8;
+  text-transform: capitalize;
+}
+.sa input {
+  width: 100%;
+  padding: 6px;
+}
+@media (max-width: 900px) {
+  .sa strong {
+    font-size: 0;
+  }
+  .sa footer {
+    gap: 8px;
+    flex-wrap: wrap;
+    width: 95%;
+    justify-content: center;
+    font-size: 11px;
+  }
+  .sa .context {
+    bottom: 100px;
+  }
+  .sa .metrics > div {
+    padding: 0 10px;
+    min-width: 79px;
+  }
+  .sa nav {
+    gap: 4px;
+  }
+  .sa nav button {
+    padding: 8px;
+  }
+  .sa nav kbd,
+  .sa em {
+    display: none;
+  }
+  .sa .welcome {
+    top: auto;
+    bottom: 106px;
+    transform: none;
+    padding: 14px;
+  }
+}
+@media (max-width: 570px) {
+  .sa strong {
+    display: none;
+  }
+  .sa .metrics {
+    left: 8px;
+    transform: none;
+  }
+  .sa nav {
+    margin-left: auto;
+  }
+  .sa .metrics b {
+    font-size: 16px;
+  }
+  .sa .metrics small {
+    font-size: 8px;
+  }
+  .sa .metrics > div {
+    min-width: 65px;
+  }
+  .sa article {
+    padding: 15px;
+  }
+}
+.sa .welcome ~ .context {
+  display: none;
+}
+.sa .metrics em {
+  display: inline;
+}
+.sa .context {
+  pointer-events: none;
+}
+@media (max-width: 900px) {
+  .sa .welcome {
+    bottom: 102px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(430px, 96%);
+    text-align: center;
+    padding: 12px;
+  }
+  .sa .welcome h2 {
+    font-size: 23px;
+    display: inline-block;
+    margin: 0 0 6px;
+  }
+  .sa .welcome small {
+    display: none;
+  }
+  .sa .welcome p {
+    font-size: 13px;
+    margin: 0 auto 10px;
+    max-width: 340px;
+  }
+  .sa .welcome button {
+    padding: 7px 12px;
+  }
+  .sa .metrics em {
+    display: none;
+  }
+}
+@media (max-height: 680px) and (max-width: 900px) {
+  .sa .welcome {
+    bottom: 16px;
+  }
+  .sa .welcome ~ footer {
+    display: none;
+  }
+}
+
+.sa canvas.cargo {
+  position: static;
+  width: 28px;
+  height: 28px;
+  vertical-align: middle;
+  margin: -4px 4px -2px -4px;
+}
+@media (max-width: 570px) {
+  .sa canvas.cargo {
+    width: 21px;
+    height: 21px;
+  }
+}

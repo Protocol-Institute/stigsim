@@ -10,7 +10,7 @@ test("normalizes trailing slashes without changing the root", () => {
 
 test("resolves every public simulation route explicitly", () => {
   assert.equal(resolveAppRoute("/"), "index");
-  for (const route of ["strategy-lab", "maze-memory"] as const) {
+  for (const route of ["super-ant", "strategy-lab", "maze-memory"] as const) {
     assert.equal(resolveAppRoute(`/${route}/`), route);
     assert.equal(resolveAppRoute(`/stigsim/${route}`, "/stigsim/"), route);
   }

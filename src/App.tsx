@@ -15,6 +15,7 @@ import LocalWarMode from "./modes/war/LocalWarMode";
 import OnlineWarMode from "./modes/war/OnlineWarMode";
 import { appHref, resolveAppRoute } from "./routes";
 
+const SuperAnt = lazy(() => import("./modes/super-ant/SuperAnt"));
 const Onboarding = lazy(() => import("./modes/onboarding/Onboarding"));
 const StrategyLab = lazy(() => import("./modes/strategy-lab/StrategyLab"));
 const MazeMemoryLab = lazy(() => import("./modes/maze-memory/MazeMemoryLab"));
@@ -24,6 +25,7 @@ export default function App() {
   const route = resolveAppRoute(window.location.pathname, basePath);
   const href = (pathname: string) => appHref(pathname, basePath);
 
+  if (route === "super-ant") return <Suspense fallback={<p>Loading Super Ant…</p>}><SuperAnt /></Suspense>;
   if (route === "levels") return <Levels href={href} />;
   if (route === "index") return <SimulationIndex href={href} />;
 
